@@ -71,6 +71,13 @@ export const VIEWS: Record<ViewId, ViewDef> = {
     title: 'الواردات',
     subtitle: 'استقبال طلبات التوظيف والفرنشايز ومراجعتها',
   },
+  site: {
+    href: '/site',
+    label: 'أقسام الموقع',
+    title: 'أقسام الموقع',
+    subtitle: 'أظهر أو أخفِ أقسام الصفحة الرئيسية في الموقع، وعدّل أسماءها وترتيبها',
+    hideBranch: true,
+  },
   branches: {
     href: '/branches',
     label: 'الفروع',
@@ -105,7 +112,7 @@ export const PINNED_VIEW: ViewId = 'overview';
 export const NAV_GROUPS: { title: string; views: ViewId[] }[] = [
   { title: 'التشغيل اليومي', views: ['orders', 'boxes', 'log'] },
   { title: 'العملاء', views: ['lookup', 'loyalty', 'customer'] },
-  { title: 'المقهى', views: ['menu', 'inbound'] },
+  { title: 'المقهى', views: ['menu', 'inbound', 'site'] },
   { title: 'الإدارة', views: ['branches', 'users', 'roles'] },
 ];
 
