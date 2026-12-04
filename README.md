@@ -32,6 +32,8 @@ Also seeded: an Abu Arish barista (0500117306), a suspended barista (0500117307)
 | `SESSION_SECRET` | development value | Signs the session, trusted-device and reset cookies. Set a long random value (`openssl rand -base64 32`) before deploying. |
 | `MAHU_DEMO` | on in `pnpm dev`, off in production builds | Demo mode: verification codes and invitation links appear on screen in a "صندوق الرسائل التجريبي", and the sign-in page lists the demo accounts. No messages are sent anywhere yet, so a production build of this demo needs `MAHU_DEMO=1`; leave it off once `send()` in `src/lib/auth/messages.ts` delivers real WhatsApp, SMS and email. |
 | `NEXT_PUBLIC_SITE_URL` | `#` | Target of the "الموقع العام ↗" links. |
+| `BLOB_READ_WRITE_TOKEN` | none | Added by Vercel when the Blob store shared with the public site is connected. Without it «أقسام الموقع» opens read-only. |
+| `MAHU_SITE_URL` | `NEXT_PUBLIC_SITE_URL`, else `https://mahu.qimmakud.com` | The site asked to refresh after «أقسام الموقع» is saved. |
 
 ## Project layout
 
@@ -49,6 +51,7 @@ src/lib/data/            seed data (orders, boxes, menu, people, insights, org, 
 src/lib/store/           reducer + DashboardProvider (useDashboard, useUiState), SessionProvider
 src/lib/roles.ts         roles: allowed screens, branch scope, menu editing, PII level, idle lock, two-step policy
 src/lib/views.ts         screens: route, nav label, title, subtitle
+src/lib/site/            «أقسام الموقع»: the public site's home-page sections, saved to the Blob store the site reads
 public/fonts/            Almarai and Zain (self-hosted, OFL)
 public/brand/            brand artwork from the identity book (the cover's line drawing of Jazan's mountains and sea)
 ```

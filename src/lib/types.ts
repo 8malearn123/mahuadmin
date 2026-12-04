@@ -13,6 +13,7 @@ export type ViewId =
   | 'customer'
   | 'menu'
   | 'inbound'
+  | 'site'
   | 'branches'
   | 'users'
   | 'roles'
